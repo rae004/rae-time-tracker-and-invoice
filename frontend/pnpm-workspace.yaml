@@ -32,3 +32,7 @@ overrides:
   # eslint-plugin-react-hooks, so lint tooling only. Held to 7.x, the range
   # that parent allows; Dependabot cannot raise it because it tries 8.x.
   "@babel/core@<7.29.6": ">=7.29.6 <8"
+  # GHSA-3924-r96c-gp9w / minimatch proto key bypasses cache-key weighting in
+  # the shared matcher cache. Dev-only; reached through eslint and
+  # typescript-eslint > typescript-estree.
+  minimatch@<11.0.10: ">=11.0.10"
