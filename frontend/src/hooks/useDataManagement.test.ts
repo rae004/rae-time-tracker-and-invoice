@@ -76,6 +76,13 @@ describe("downloadExportFile", () => {
 });
 
 describe("useExportData", () => {
+  // A successful export always ends in downloadExportFile, so stub the blob
+  // URL APIs for every test here instead of leaning on jsdom's implementation.
+  beforeEach(() => {
+    vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:fake");
+    vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+  });
+
   it("fetches export and downloads file", async () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
       new Response(JSON.stringify(samplePayload), {
@@ -86,8 +93,6 @@ describe("useExportData", () => {
         },
       }),
     );
-    vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:fake");
-    vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
 
     const { result } = renderHook(() => useExportData(), {
       wrapper: createHookWrapper(),
