@@ -198,5 +198,8 @@ jobs:
         working-directory: ./backend
         run: uv export --format requirements-txt --no-hashes --no-emit-project -o /tmp/requirements.txt
 
+      # CVE-2026-137940 (pillow <= 13.0.0, moderate): ImageMath divide/modulo
+      # crash. No patched release yet and the backend doesn't call ImageMath.
+      # Remove the ignore once a fixed pillow is out and locked.
       - name: Audit locked Python dependencies
-        run: uvx pip-audit -r /tmp/requirements.txt
+        run: uvx pip-audit -r /tmp/requirements.txt --ignore-vuln CVE-2026-137940
